@@ -1,0 +1,285 @@
+{
+  "protocol": "Frozen before inspecting held-out rankings. Assistant-selected source/test labels confirmed against actual source. Not independent human ground truth. Do not tune after looking. Revised/query-aware results are development-set diagnostics after observing misses; not held-out evaluation.",
+  "rankingSourceCommit": "146de25a63478ba171911a318ac55bee5b4f4dad",
+  "labelSHA256": "dc601c3bf1a77c7402e9a38fb1ad4a56061cf73b915c91283d8eca414b0802b6",
+  "results": [
+    {
+      "repo": "pallets/flask",
+      "task": "Find config loading from FLASK_ prefixed environment variables and its tests.",
+      "relevant": [
+        "src/flask/config.py",
+        "tests/test_config.py"
+      ],
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "treeTruncated": false,
+      "metrics": {
+        "original": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "src/flask/sansio/README.md",
+              "examples/celery/README.md",
+              "examples/javascript/README.rst"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "src/flask/sansio/README.md",
+              "examples/celery/README.md",
+              "examples/javascript/README.rst",
+              "examples/tutorial/README.rst",
+              "docs/conf.py",
+              "src/flask/__init__.py",
+              "src/flask/__main__.py",
+              "src/flask/app.py"
+            ]
+          }
+        },
+        "revised": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "src/flask/sansio/README.md",
+              "examples/celery/README.md",
+              "examples/javascript/README.rst"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "src/flask/sansio/README.md",
+              "examples/celery/README.md",
+              "examples/javascript/README.rst",
+              "examples/tutorial/README.rst",
+              "docs/conf.py",
+              "src/flask/__init__.py",
+              "src/flask/__main__.py",
+              "src/flask/app.py"
+            ]
+          }
+        },
+        "queryAware": {
+          "5": {
+            "hits": [
+              "src/flask/config.py",
+              "tests/test_config.py"
+            ],
+            "precision": 0.4,
+            "recall": 1,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "src/flask/config.py",
+              "tests/test_config.py",
+              "tests/test_instance_config.py"
+            ]
+          },
+          "10": {
+            "hits": [
+              "src/flask/config.py",
+              "tests/test_config.py"
+            ],
+            "precision": 0.2,
+            "recall": 1,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "src/flask/config.py",
+              "tests/test_config.py",
+              "tests/test_instance_config.py",
+              "src/flask/sansio/README.md",
+              "tests/static/config.json",
+              "tests/static/config.toml",
+              "tests/test_apps/cliapp/inner1/inner2/flask.py",
+              "src/flask/__init__.py"
+            ]
+          }
+        },
+        "readme_first": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              ".devcontainer/devcontainer.json",
+              ".devcontainer/on-create-command.sh",
+              ".editorconfig",
+              ".github/ISSUE_TEMPLATE/bug-report.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              ".devcontainer/devcontainer.json",
+              ".devcontainer/on-create-command.sh",
+              ".editorconfig",
+              ".github/ISSUE_TEMPLATE/bug-report.md",
+              ".github/ISSUE_TEMPLATE/config.yml",
+              ".github/ISSUE_TEMPLATE/feature-request.md",
+              ".github/pull_request_template.md",
+              ".github/workflows/lock.yaml",
+              ".github/workflows/pre-commit.yaml"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "repo": "encode/httpx",
+      "task": "Find BasicAuth implementation and the basic authentication tests.",
+      "relevant": [
+        "httpx/_auth.py",
+        "tests/test_auth.py"
+      ],
+      "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "treeTruncated": false,
+      "metrics": {
+        "original": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "LICENSE.md",
+              "CHANGELOG.md",
+              "docs/api.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "LICENSE.md",
+              "CHANGELOG.md",
+              "docs/api.md",
+              "docs/async.md",
+              "docs/code_of_conduct.md",
+              "docs/compatibility.md",
+              "docs/contributing.md",
+              "docs/environment_variables.md"
+            ]
+          }
+        },
+        "revised": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "LICENSE.md",
+              "CHANGELOG.md",
+              "docs/api.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "LICENSE.md",
+              "CHANGELOG.md",
+              "docs/api.md",
+              "docs/async.md",
+              "docs/code_of_conduct.md",
+              "docs/compatibility.md",
+              "docs/contributing.md",
+              "docs/environment_variables.md"
+            ]
+          }
+        },
+        "queryAware": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "LICENSE.md",
+              "CHANGELOG.md",
+              "docs/advanced/authentication.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "LICENSE.md",
+              "CHANGELOG.md",
+              "docs/advanced/authentication.md",
+              "tests/__init__.py",
+              "tests/common.py",
+              "tests/concurrency.py",
+              "tests/conftest.py",
+              "tests/test_api.py"
+            ]
+          }
+        },
+        "readme_first": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              ".github/CONTRIBUTING.md",
+              ".github/dependabot.yml",
+              ".github/FUNDING.yml",
+              ".github/ISSUE_TEMPLATE/1-issue.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              ".github/CONTRIBUTING.md",
+              ".github/dependabot.yml",
+              ".github/FUNDING.yml",
+              ".github/ISSUE_TEMPLATE/1-issue.md",
+              ".github/ISSUE_TEMPLATE/config.yml",
+              ".github/PULL_REQUEST_TEMPLATE.md",
+              ".github/workflows/publish.yml",
+              ".github/workflows/test-suite.yml",
+              ".gitignore"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "sha": "e9c026c611c1160eaad50da00be4e676b626018f",
+  "url": "https://api.github.com/repos/sindresorhus/is/git/trees/e9c026c611c1160eaad50da00be4e676b626018f",
+  "tree": [
+    {
+      "path": ".editorconfig",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c6314a31833395fd5ff016a6506bdd51860657c",
+      "size": 175,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/1c6314a31833395fd5ff016a6506bdd51860657c"
+    },
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6313b56c57848efce05faa7aa7e901ccfc2886ea",
+      "size": 19,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/6313b56c57848efce05faa7aa7e901ccfc2886ea"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e5f9d2d7520795f8639cfbdd6e539066acb7cf41",
+      "url": "https://api.github.com/repos/sindresorhus/is/git/trees/e5f9d2d7520795f8639cfbdd6e539066acb7cf41"
+    },
+    {
+      "path": ".github/security.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34a527ba6b8ef13393330073af5ec736b2e7393a",
+      "size": 170,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/34a527ba6b8ef13393330073af5ec736b2e7393a"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f615a2fca053051f1c0a82fdef0d21cd67ea8b5b",
+      "url": "https://api.github.com/repos/sindresorhus/is/git/trees/f615a2fca053051f1c0a82fdef0d21cd67ea8b5b"
+    },
+    {
+      "path": ".github/workflows/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33db2341787feaf16ef04754065fd6d5a928c87d",
+      "size": 421,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/33db2341787feaf16ef04754065fd6d5a928c87d"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb99a216c72231aed4756cf99d429de7d2022fa3",
+      "size": 44,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/eb99a216c72231aed4756cf99d429de7d2022fa3"
+    },
+    {
+      "path": ".npmrc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43c97e719a5a824700932f72e6e7e6748ce45d01",
+      "size": 19,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/43c97e719a5a824700932f72e6e7e6748ce45d01"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2996cf5a36aab4c3067cd8bd0f8286229759f1dd",
+      "size": 781,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/2996cf5a36aab4c3067cd8bd0f8286229759f1dd"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "120000",
+      "type": "blob",
+      "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72",
+      "size": 9,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+    },
+    {
+      "path": "header.gif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f957944126b13c7521f3e2df3cdfa5097ecfeb2b",
+      "size": 936246,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/f957944126b13c7521f3e2df3cdfa5097ecfeb2b"
+    },
+    {
+      "path": "license",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+      "size": 1117,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7a386f1d2e7d3b4a02634e83e81feb502803750",
+      "size": 1635,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/d7a386f1d2e7d3b4a02634e83e81feb502803750"
+    },
+    {
+      "path": "readme.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "509f75fc162053037b834ddb86c12a674a31619a",
+      "size": 23604,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/509f75fc162053037b834ddb86c12a674a31619a"
+    },
+    {
+      "path": "source",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "85ff1ccf5985105c5870f8f0e672fd376920ced1",
+      "url": "https://api.github.com/repos/sindresorhus/is/git/trees/85ff1ccf5985105c5870f8f0e672fd376920ced1"
+    },
+    {
+      "path": "source/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c2f42892e01d7d72b97c3d779fe0d23323de25c",
+      "size": 75638,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/6c2f42892e01d7d72b97c3d779fe0d23323de25c"
+    },
+    {
+      "path": "source/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92550724c9de6f190a78836110b3b65bda7a61e5",
+      "size": 6071,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/92550724c9de6f190a78836110b3b65bda7a61e5"
+    },
+    {
+      "path": "source/utilities.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "686edb134216bc3a770d63716a73a9d21d8af43d",
+      "size": 211,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/686edb134216bc3a770d63716a73a9d21d8af43d"
+    },
+    {
+      "path": "test",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "43b3998ea688566c3ec8a8c25ee0f1fe52e55d72",
+      "url": "https://api.github.com/repos/sindresorhus/is/git/trees/43b3998ea688566c3ec8a8c25ee0f1fe52e55d72"
+    },
+    {
+      "path": "test/test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f98bfb24c8c7c91bc13af51ba10d56a3c8d0132",
+      "size": 71779,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/2f98bfb24c8c7c91bc13af51ba10d56a3c8d0132"
+    },
+    {
+      "path": "test/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f492d315db44c498dd50edb645ef3f3ad7822c5",
+      "size": 188,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/1f492d315db44c498dd50edb645ef3f3ad7822c5"
+    },
+    {
+      "path": "test/type-tests.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f08fa25f25acc8f289f788c380fef96855bd88a7",
+      "size": 12423,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/f08fa25f25acc8f289f788c380fef96855bd88a7"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46013a6301e6ab180770daeea8a1d9917af52cc0",
+      "size": 221,
+      "url": "https://api.github.com/repos/sindresorhus/is/git/blobs/46013a6301e6ab180770daeea8a1d9917af52cc0"
+    }
+  ],
+  "truncated": false
+}

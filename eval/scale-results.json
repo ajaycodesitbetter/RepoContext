@@ -1,0 +1,172 @@
+[
+  {
+    "args": [
+      "microsoft/vscode"
+    ],
+    "seconds": 3.485,
+    "exitCode": 0,
+    "stdoutBytes": 1707,
+    "error": "",
+    "commit": "03643810775dbd9182e542164153de9cd1cc2e3e",
+    "rateLimit": {
+      "remaining": 41,
+      "limit": 60,
+      "reset": "1795970298"
+    },
+    "scan": null,
+    "topPaths": [
+      "README.md",
+      "package.json",
+      "CONTRIBUTING.md",
+      "src/vscode-dts/README.md",
+      "src/vs/sessions/README.md",
+      ".devcontainer/README.md",
+      ".eslint-plugin-local/README.md",
+      "test/README.md",
+      "src/vs/platform/github/README.md",
+      ".github/learnings/README.md"
+    ]
+  },
+  {
+    "args": [
+      "kubernetes/kubernetes"
+    ],
+    "seconds": 4.056,
+    "exitCode": 0,
+    "stdoutBytes": 1620,
+    "error": "",
+    "commit": "ce9710e510979a14cdbe27f70fd695cf5a703db7",
+    "rateLimit": {
+      "remaining": 38,
+      "limit": 60,
+      "reset": "1795970298"
+    },
+    "scan": null,
+    "topPaths": [
+      "README.md",
+      "go.mod",
+      "Makefile",
+      "CONTRIBUTING.md",
+      "CHANGELOG.md",
+      "LICENSE",
+      "CHANGELOG/README.md",
+      "cluster/README.md",
+      "hack/README.md",
+      "staging/README.md"
+    ]
+  },
+  {
+    "args": [
+      "torvalds/linux"
+    ],
+    "seconds": 5.394,
+    "exitCode": 1,
+    "stdoutBytes": 0,
+    "error": "RepoContext: GitHub tree was truncated; refusing incomplete ranking. Retry with --path SUBDIRECTORY\n"
+  },
+  {
+    "args": [
+      "torvalds/linux",
+      "--path",
+      "kernel"
+    ],
+    "seconds": 0.599,
+    "exitCode": 0,
+    "stdoutBytes": 1689,
+    "error": "",
+    "commit": "4f069ab1ec243e6b60dc438772905855c60774e8",
+    "rateLimit": {
+      "remaining": 31,
+      "limit": 60,
+      "reset": "1795970298"
+    },
+    "scan": null,
+    "topPaths": [
+      "kernel/bpf/preload/iterators/README",
+      "kernel/acct.c",
+      "kernel/async.c",
+      "kernel/audit_fsnotify.c",
+      "kernel/audit_tree.c",
+      "kernel/audit_watch.c",
+      "kernel/audit.c",
+      "kernel/auditfilter.c",
+      "kernel/auditsc.c",
+      "kernel/backtracetest.c"
+    ]
+  },
+  {
+    "args": [
+      "microsoft/vscode",
+      "--scan",
+      "--query",
+      "terminal shell integration tests"
+    ],
+    "seconds": 30.665,
+    "exitCode": 0,
+    "stdoutBytes": 4442,
+    "error": "",
+    "commit": "03643810775dbd9182e542164153de9cd1cc2e3e",
+    "rateLimit": {
+      "remaining": 28,
+      "limit": 60,
+      "reset": "1795970298"
+    },
+    "scan": {
+      "candidateLimit": 80,
+      "scanned": 44,
+      "eligible": 16331,
+      "maxBytesPerFile": 32000,
+      "failures": [
+        "extensions/terminal-suggest/src/shell/common.ts",
+        "extensions/terminal-suggest/src/shell/bash.ts",
+        "extensions/terminal-suggest/src/shell/fish.ts",
+        "extensions/terminal-suggest/src/shell/zshBuiltinsCache.ts",
+        "extensions/vscode-api-tests/src/singlefolder-tests/terminal.shellIntegration.test.ts",
+        "extensions/terminal-suggest/src/fig/shell-parser/command.ts",
+        "extensions/terminal-suggest/src/fig/shell-parser/errors.ts",
+        "extensions/terminal-suggest/src/fig/shell-parser/index.ts",
+        "src/vs/base/node/shell.ts",
+        "src/vs/sessions/test/web.test.terminal.ts",
+        ".eslint-plugin-local/tests/code-layering.test.ts",
+        ".eslint-plugin-local/tests/code-no-nested-test.test.ts",
+        ".eslint-plugin-local/tests/code-no-observable-get-in-reactive-context-test.ts",
+        ".eslint-plugin-local/tests/code-no-parameter-property-before-init.test.ts",
+        ".eslint-plugin-local/tests/code-prefer-event-or-observable.test.ts",
+        ".eslint-plugin-local/tests/compat-stylistic.test.ts",
+        "cli/tests/tunnel_service.rs",
+        "copilot_shim/tests/app.rs",
+        "copilot_shim/tests/conpty.rs",
+        "copilot_shim/tests/pty.rs",
+        "src/vs/platform/shell/node/shellEnv.ts",
+        "src/vs/platform/terminal/common/requestStore.ts",
+        "src/vs/platform/terminal/common/terminalDataBuffering.ts",
+        "src/vs/platform/terminal/common/terminalEnvironment.ts",
+        "src/vs/platform/terminal/common/terminalLogService.ts",
+        "src/vs/platform/terminal/common/terminalPlatformConfiguration.ts",
+        "src/vs/platform/terminal/common/terminalProfiles.ts",
+        "src/vs/platform/terminal/common/terminalRecorder.ts",
+        "src/vs/platform/terminal/common/terminalStrings.ts",
+        "src/vs/platform/terminal/node/heartbeatService.ts",
+        "src/vs/platform/terminal/node/ptyHostService.ts",
+        "src/vs/platform/terminal/node/terminalEnvironment.ts",
+        "src/vs/platform/terminal/node/terminalProcess.ts",
+        "src/vs/workbench/contrib/terminal/terminalContribChatExports.ts",
+        "src/vs/platform/terminal/node/windowsShellHelper.ts",
+        "extensions/terminal-suggest/src/tokens.ts"
+      ],
+      "warning": "Bounded lexical scan. Unscanned and truncated content can miss relevant files."
+    },
+    "topPaths": [
+      "extensions/terminal-suggest/src/terminalSuggestMain.ts",
+      "src/vs/platform/terminal/common/terminal.ts",
+      "extensions/git/src/terminal.ts",
+      "extensions/vscode-api-tests/src/singlefolder-tests/terminal.test.ts",
+      "src/vs/workbench/contrib/terminal/terminalContribExports.ts",
+      "src/vs/platform/terminal/common/terminalProcess.ts",
+      "src/vs/platform/terminal/node/ptyService.ts",
+      "src/vs/platform/terminal/common/environmentVariable.ts",
+      "src/vs/platform/terminal/node/terminalProfiles.ts",
+      "src/vs/platform/terminal/common/environmentVariableCollection.ts"
+    ]
+  }
+]

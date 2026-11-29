@@ -1,0 +1,75 @@
+{
+  "warning": "Same known development examples and previously inspected validation examples, not fresh held-out proof. No weights tuned per task.",
+  "results": [
+    {
+      "repo": "pallets/flask",
+      "task": "Find config loading from FLASK_ prefixed environment variables and its tests.",
+      "relevant": [
+        "src/flask/config.py",
+        "tests/test_config.py"
+      ],
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "seconds": 1.9680851920000004,
+      "top10": [
+        "src/flask/config.py",
+        "src/flask/templating.py",
+        "src/flask/app.py",
+        "src/flask/sansio/app.py",
+        "tests/test_config.py",
+        "src/flask/cli.py",
+        "src/flask/testing.py",
+        "tests/test_templating.py",
+        "src/flask/helpers.py",
+        "src/flask/wrappers.py"
+      ],
+      "hits": [
+        "src/flask/config.py",
+        "tests/test_config.py"
+      ],
+      "recallAt10": 1,
+      "scan": {
+        "candidateLimit": 80,
+        "scanned": 65,
+        "eligible": 65,
+        "maxBytesPerFile": 32000,
+        "failures": [],
+        "warning": "Bounded lexical scan. Unscanned and truncated content can miss relevant files."
+      }
+    },
+    {
+      "repo": "encode/httpx",
+      "task": "Find BasicAuth implementation and the basic authentication tests.",
+      "relevant": [
+        "httpx/_auth.py",
+        "tests/test_auth.py"
+      ],
+      "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "seconds": 1.7879195889999993,
+      "top10": [
+        "httpx/_auth.py",
+        "tests/client/test_auth.py",
+        "httpx/_client.py",
+        "tests/client/test_event_hooks.py",
+        "tests/test_auth.py",
+        "tests/client/test_headers.py",
+        "httpx/_config.py",
+        "httpx/__init__.py",
+        "tests/test_main.py",
+        "httpx/_api.py"
+      ],
+      "hits": [
+        "httpx/_auth.py",
+        "tests/test_auth.py"
+      ],
+      "recallAt10": 1,
+      "scan": {
+        "candidateLimit": 80,
+        "scanned": 60,
+        "eligible": 60,
+        "maxBytesPerFile": 32000,
+        "failures": [],
+        "warning": "Bounded lexical scan. Unscanned and truncated content can miss relevant files."
+      }
+    }
+  ]
+}

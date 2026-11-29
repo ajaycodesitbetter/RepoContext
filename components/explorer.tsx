@@ -7,6 +7,7 @@
  */
 
 import * as React from "react";
+import { TerminalInstructions } from "@/components/terminal-instructions";
 import {
   Github,
   AlertCircle,
@@ -209,6 +210,7 @@ export function Explorer() {
             </section>
           </div>
         )}
+        <TerminalInstructions />
       </main>
 
       <RateLimitIndicator

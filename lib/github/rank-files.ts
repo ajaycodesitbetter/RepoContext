@@ -120,8 +120,11 @@ function scoreEntry(path: string, type: "blob" | "tree"): number {
   let score = 0;
 
   // Exact root-level filename matches.
-  if (depth === 1 && ROOT_PRIORITY_EXACT[name] != null) {
-    score += ROOT_PRIORITY_EXACT[name];
+  const rootKey = Object.keys(ROOT_PRIORITY_EXACT).find(key =>
+    key.toLowerCase() === name.toLowerCase() && /^readme(?:\.|$)/i.test(key));
+  const rootPriority = ROOT_PRIORITY_EXACT[rootKey ?? name];
+  if (depth === 1 && rootPriority != null) {
+    score += rootPriority;
   }
 
   // README in any directory still gets a boost (smaller).
@@ -152,6 +155,7 @@ function scoreEntry(path: string, type: "blob" | "tree"): number {
  */
 export function rankFiles(
   entries: Array<{ path: string; type: "blob" | "tree"; size: number | null }>,
+  query?: string,
 ): TreeEntry[] {
   return entries
     .filter((e) => !isIgnored(e.path))
@@ -159,7 +163,7 @@ export function rankFiles(
       path: e.path,
       type: e.type,
       size: e.size,
-      importanceScore: scoreEntry(e.path, e.type),
+      importanceScore: scoreEntry(e.path, e.type) + scorePathQuery(e.path, e.type, query),
     }));
 }
 
@@ -176,4 +180,15 @@ export function pickTopFiles(ranked: TreeEntry[], n = 10): TreeEntry[] {
       return a.path.localeCompare(b.path);
     })
     .slice(0, n);
+}
+
+/** Optional lexical path matching, not semantic retrieval or code understanding. */
+export function scorePathQuery(path: string, type: string, query?: string): number {
+  if (!query || type !== "blob") return 0;
+  const stop = new Set(["the", "and", "for", "with", "from", "that", "this", "where", "what", "how", "locate", "implementation", "behaviour", "runtime", "controlling", "whether"]);
+  const terms = [...new Set(query.toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length >= 3 && !stop.has(t)))];
+  const parts = path.toLowerCase().split(/[^a-z0-9]+/);
+  // Exact word matches only. Never treat the query as code or a regular expression.
+  const matches = terms.filter(term => parts.includes(term));
+  return matches.length * 25;
 }
