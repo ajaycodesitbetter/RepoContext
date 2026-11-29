@@ -2,8 +2,8 @@
 
 Node.js22+andGit required. No external runtime dependencies or install hooks.
 
-    npx --yes github:ajaycodesitbetter/RepoContext#terminal-v0.2.0 tui psf/requests
-    npx --yes github:ajaycodesitbetter/RepoContext#terminal-v0.2.0 cli psf/requests --top 5
+    npx --yes github:ajaycodesitbetter/RepoContext#terminal-v0.2.1 tui psf/requests
+    npx --yes github:ajaycodesitbetter/RepoContext#terminal-v0.2.1 cli psf/requests --top 5
 
 Use cli --help for JSON/Markdown, --path, --query, --scan and content limits.
 Interactive TUI: arrows/jk, Enter folder, h parent, / filter, Space select,
