@@ -7,11 +7,11 @@ export function TerminalInstructions() {
       <div className="mt-5 space-y-4">
         <div>
           <p className="mb-2 text-sm text-white/80">Interactive file browser</p>
-          <pre className="overflow-x-auto rounded-md border border-white/10 bg-black/40 p-4 text-xs text-white/90"><code>npx --yes --package=https://github.com/ajaycodesitbetter/RepoContext/archive/e4575e21a8600a2461aa2c37b5b53301af355650.tar.gz repocontext tui psf/requests</code></pre>
+          <pre className="overflow-x-auto rounded-md border border-white/10 bg-black/40 p-4 text-xs text-white/90"><code>npx --yes --package=https://github.com/ajaycodesitbetter/RepoContext/archive/289c848921ec6d39bdc8d01179e38e069ef9e150.tar.gz repocontext tui psf/requests</code></pre>
         </div>
         <div>
           <p className="mb-2 text-sm text-white/80">JSON context with optional bounded content search</p>
-          <pre className="overflow-x-auto rounded-md border border-white/10 bg-black/40 p-4 text-xs text-white/90"><code>{'npx --yes --package=https://github.com/ajaycodesitbetter/RepoContext/archive/e4575e21a8600a2461aa2c37b5b53301af355650.tar.gz repocontext cli psf/requests \\\n  --scan --query "redirect authorization tests" --content'}</code></pre>
+          <pre className="overflow-x-auto rounded-md border border-white/10 bg-black/40 p-4 text-xs text-white/90"><code>{'npx --yes --package=https://github.com/ajaycodesitbetter/RepoContext/archive/289c848921ec6d39bdc8d01179e38e069ef9e150.tar.gz repocontext cli psf/requests \\\n  --scan --query "redirect authorization tests" --content'}</code></pre>
         </div>
       </div>
       <p className="mt-4 text-xs leading-5 text-white/55">Content search is opt-in: at most 80 source/test files, 32 KB per file. It can miss relevant code. Large trees may need <code>--path subdirectory</code>. GitHub rate limits apply. The web brief remains a general onboarding view; task search runs locally in the CLI.</p>

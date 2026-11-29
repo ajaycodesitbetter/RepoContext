@@ -23,3 +23,18 @@ test('all content failures produce failure rather than empty success',async()=>{
  };
  try{await assert.rejects(()=>run(parseArgs(['a/b','--content'])),/No selected file content/);}finally{globalThis.fetch=original;}
 });
+test('valid empty source content is a successful retrieval',async()=>{
+ const original=globalThis.fetch;
+ globalThis.fetch=async(url)=>{
+  const path=String(url);
+  if(path==='https://api.github.com/repos/a/b')return Response.json({private:false,default_branch:'main'});
+  if(path.includes('/commits/'))return Response.json({sha:'abc',commit:{tree:{sha:'tree'}}});
+  if(path.includes('/git/trees/'))return Response.json({truncated:false,tree:[{path:'README.md',type:'blob',size:0}]});
+  return new Response('');
+ };
+ try{const result=await run(parseArgs(['a/b','--content']));assert.equal(result.files[0].content,'');assert.equal(result.files[0].contentStatus,'complete');}finally{globalThis.fetch=original;}
+});
+test('Markdown preserves bounded scan diagnostics',()=>{
+ const text=markdown({schemaVersion:1,repository:'a/b',commit:'abc',scope:null,rateLimit:null,query:'x',ranking:'bounded-lexical-content',treeTruncated:false,contentBudgetBytes:null,warning:'untrusted',scan:{candidateLimit:80,scanned:1,eligible:20,maxBytesPerFile:32000,failures:[{path:'bad.ts',reason:'HTTP404'}],truncatedFiles:['a.ts'],stoppedForThrottle:false,warning:'Bounded scan can miss files'},files:[]});
+ assert.ok(text.includes('1 read / 20 eligible'));assert.ok(text.includes('Fetch failure: bad.ts'));assert.ok(text.includes('Bounded scan can miss files'));
+});
