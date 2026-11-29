@@ -1,0 +1,18 @@
+{
+  "name": "repocontext-terminal",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Repository terminal browser and bounded context ranking",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "repocontext": "bin/repocontext.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "license": "MIT"
+}
