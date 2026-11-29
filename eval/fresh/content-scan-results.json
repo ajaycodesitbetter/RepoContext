@@ -1,0 +1,74 @@
+{
+  "warning": "Same known development examples and previously inspected validation examples, not fresh held-out proof. No weights tuned per task.",
+  "results": [
+    {
+      "repo": "pallets/click",
+      "task": "Find ProgressBar implementation and terminal progressbar behaviour tests.",
+      "relevant": [
+        "src/click/_termui_impl.py",
+        "tests/test_termui.py"
+      ],
+      "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "seconds": 2.4294997839999994,
+      "top10": [
+        "src/click/termui.py",
+        "tests/typing/typing_progressbar.py",
+        "tests/test_termui.py",
+        "src/click/_termui_impl.py",
+        "tests/test_compat.py",
+        "tests/test_testing.py",
+        "tests/test_formatting.py",
+        "src/click/utils.py",
+        "src/click/__init__.py",
+        "src/click/core.py"
+      ],
+      "hits": [
+        "tests/test_termui.py",
+        "src/click/_termui_impl.py"
+      ],
+      "recallAt10": 1,
+      "scan": {
+        "candidateLimit": 80,
+        "scanned": 76,
+        "eligible": 76,
+        "maxBytesPerFile": 32000,
+        "failures": [],
+        "warning": "Bounded lexical scan. Unscanned and truncated content can miss relevant files."
+      }
+    },
+    {
+      "repo": "python-attrs/attrs",
+      "task": "Find make_class implementation and its tests.",
+      "relevant": [
+        "src/attr/_make.py",
+        "tests/test_make.py"
+      ],
+      "commit": "af29c2a4a6f6a874a7b9c5873f5222d131a1f8d2",
+      "seconds": 1.7617001159999999,
+      "top10": [
+        "tests/test_dunders.py",
+        "tests/test_functional.py",
+        "benchmarks/test_benchmarks.py",
+        "tests/utils.py",
+        "tests/test_import.py",
+        "tests/test_utils.py",
+        "tests/test_make.py",
+        "tests/test_next_gen.py",
+        "tests/test_compat.py",
+        "tests/test_setattr.py"
+      ],
+      "hits": [
+        "tests/test_make.py"
+      ],
+      "recallAt10": 0.5,
+      "scan": {
+        "candidateLimit": 80,
+        "scanned": 57,
+        "eligible": 57,
+        "maxBytesPerFile": 32000,
+        "failures": [],
+        "warning": "Bounded lexical scan. Unscanned and truncated content can miss relevant files."
+      }
+    }
+  ]
+}

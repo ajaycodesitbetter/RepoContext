@@ -1,0 +1,8 @@
+{
+  "protocol": "Labels frozen before API ranking inspection. Assistant-selected narrow source-and-test tasks, not Ajay-labelled or independently adjudicated. Exploratory only.",
+  "cases": [
+    {"repo":"psf/requests","task":"Locate the implementation and tests controlling whether Authorization is stripped when a redirect changes host or scheme.","relevant":["src/requests/sessions.py","tests/test_requests.py"]},
+    {"repo":"expressjs/express","task":"Locate where express.json is exposed and its middleware behaviour tests. External body-parser internals are outside this repository.","relevant":["lib/express.js","test/express.json.js"]},
+    {"repo":"sindresorhus/is","task":"Locate the implementation and runtime behaviour tests for the plain-object predicate.","relevant":["source/index.ts","test/test.ts"]}
+  ]
+}

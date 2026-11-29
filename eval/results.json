@@ -1,0 +1,435 @@
+{
+  "protocol": "Labels frozen before API ranking inspection. Assistant-selected narrow source-and-test tasks, not Ajay-labelled or independently adjudicated. Exploratory only. Revised/query-aware results are development-set diagnostics after observing misses; not held-out evaluation.",
+  "rankingSourceCommit": "146de25a63478ba171911a318ac55bee5b4f4dad",
+  "labelSHA256": "c3ec2dfc7e9eaace6306a0f0043f064b96f4f71942481bfbb8d593a534732076",
+  "results": [
+    {
+      "repo": "psf/requests",
+      "task": "Locate the implementation and tests controlling whether Authorization is stripped when a redirect changes host or scheme.",
+      "relevant": [
+        "src/requests/sessions.py",
+        "tests/test_requests.py"
+      ],
+      "commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "treeTruncated": false,
+      "metrics": {
+        "original": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "Makefile",
+              "LICENSE",
+              "tests/certs/README.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "Makefile",
+              "LICENSE",
+              "tests/certs/README.md",
+              "tests/certs/expired/README.md",
+              "tests/certs/mtls/README.md",
+              "docs/conf.py",
+              "docs/_themes/flask_theme_support.py",
+              "HISTORY.md"
+            ]
+          }
+        },
+        "revised": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "Makefile",
+              "LICENSE",
+              "tests/certs/README.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "Makefile",
+              "LICENSE",
+              "tests/certs/README.md",
+              "tests/certs/expired/README.md",
+              "tests/certs/mtls/README.md",
+              "docs/conf.py",
+              "docs/_themes/flask_theme_support.py",
+              "HISTORY.md"
+            ]
+          }
+        },
+        "queryAware": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "Makefile",
+              "tests/certs/README.md",
+              "tests/certs/expired/README.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              "pyproject.toml",
+              "Makefile",
+              "tests/certs/README.md",
+              "tests/certs/expired/README.md",
+              "tests/certs/mtls/README.md",
+              "LICENSE",
+              "tests/__init__.py",
+              "tests/compat.py",
+              "tests/conftest.py"
+            ]
+          }
+        },
+        "readme_first": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              ".coveragerc",
+              ".git-blame-ignore-revs",
+              ".github/AI_POLICY.md",
+              ".github/CODE_OF_CONDUCT.md"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "README.md",
+              ".coveragerc",
+              ".git-blame-ignore-revs",
+              ".github/AI_POLICY.md",
+              ".github/CODE_OF_CONDUCT.md",
+              ".github/CODEOWNERS",
+              ".github/CONTRIBUTING.md",
+              ".github/dependabot.yml",
+              ".github/FUNDING.yml",
+              ".github/ISSUE_TEMPLATE.md"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "repo": "expressjs/express",
+      "task": "Locate where express.json is exposed and its middleware behaviour tests. External body-parser internals are outside this repository.",
+      "relevant": [
+        "lib/express.js",
+        "test/express.json.js"
+      ],
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "treeTruncated": false,
+      "metrics": {
+        "original": {
+          "5": {
+            "hits": [
+              "lib/express.js"
+            ],
+            "precision": 0.2,
+            "recall": 0.5,
+            "selected": [
+              "package.json",
+              "LICENSE",
+              "examples/README.md",
+              "lib/application.js",
+              "lib/express.js"
+            ]
+          },
+          "10": {
+            "hits": [
+              "lib/express.js"
+            ],
+            "precision": 0.1,
+            "recall": 0.5,
+            "selected": [
+              "package.json",
+              "LICENSE",
+              "examples/README.md",
+              "lib/application.js",
+              "lib/express.js",
+              "lib/request.js",
+              "lib/response.js",
+              "lib/utils.js",
+              "lib/view.js",
+              "History.md"
+            ]
+          }
+        },
+        "revised": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "Readme.md",
+              "package.json",
+              "LICENSE",
+              "examples/README.md",
+              "lib/application.js"
+            ]
+          },
+          "10": {
+            "hits": [
+              "lib/express.js"
+            ],
+            "precision": 0.1,
+            "recall": 0.5,
+            "selected": [
+              "Readme.md",
+              "package.json",
+              "LICENSE",
+              "examples/README.md",
+              "lib/application.js",
+              "lib/express.js",
+              "lib/request.js",
+              "lib/response.js",
+              "lib/utils.js",
+              "lib/view.js"
+            ]
+          }
+        },
+        "queryAware": {
+          "5": {
+            "hits": [
+              "test/express.json.js",
+              "lib/express.js"
+            ],
+            "precision": 0.4,
+            "recall": 1,
+            "selected": [
+              "package.json",
+              "Readme.md",
+              "test/express.json.js",
+              "LICENSE",
+              "lib/express.js"
+            ]
+          },
+          "10": {
+            "hits": [
+              "test/express.json.js",
+              "lib/express.js"
+            ],
+            "precision": 0.2,
+            "recall": 1,
+            "selected": [
+              "package.json",
+              "Readme.md",
+              "test/express.json.js",
+              "LICENSE",
+              "lib/express.js",
+              "test/express.raw.js",
+              "test/express.static.js",
+              "test/express.text.js",
+              "test/express.urlencoded.js",
+              "test/middleware.basic.js"
+            ]
+          }
+        },
+        "readme_first": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "Readme.md",
+              ".editorconfig",
+              ".eslintignore",
+              ".eslintrc.yml",
+              ".github/dependabot.yml"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "Readme.md",
+              ".editorconfig",
+              ".eslintignore",
+              ".eslintrc.yml",
+              ".github/dependabot.yml",
+              ".github/workflows/ci.yml",
+              ".github/workflows/codeql.yml",
+              ".github/workflows/legacy.yml",
+              ".github/workflows/npm-publish.yml",
+              ".github/workflows/scorecard.yml"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "repo": "sindresorhus/is",
+      "task": "Locate the implementation and runtime behaviour tests for the plain-object predicate.",
+      "relevant": [
+        "source/index.ts",
+        "test/test.ts"
+      ],
+      "commit": "e9c026c611c1160eaad50da00be4e676b626018f",
+      "treeTruncated": false,
+      "metrics": {
+        "original": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "package.json",
+              "tsconfig.json",
+              "AGENTS.md",
+              "CLAUDE.md",
+              "readme.md"
+            ]
+          },
+          "10": {
+            "hits": [
+              "source/index.ts",
+              "test/test.ts"
+            ],
+            "precision": 0.2,
+            "recall": 1,
+            "selected": [
+              "package.json",
+              "tsconfig.json",
+              "AGENTS.md",
+              "CLAUDE.md",
+              "readme.md",
+              ".github/security.md",
+              "source/index.ts",
+              "source/types.ts",
+              "source/utilities.ts",
+              "test/test.ts"
+            ]
+          }
+        },
+        "revised": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "readme.md",
+              "package.json",
+              "tsconfig.json",
+              "AGENTS.md",
+              "CLAUDE.md"
+            ]
+          },
+          "10": {
+            "hits": [
+              "source/index.ts",
+              "test/test.ts"
+            ],
+            "precision": 0.2,
+            "recall": 1,
+            "selected": [
+              "readme.md",
+              "package.json",
+              "tsconfig.json",
+              "AGENTS.md",
+              "CLAUDE.md",
+              ".github/security.md",
+              "source/index.ts",
+              "source/types.ts",
+              "source/utilities.ts",
+              "test/test.ts"
+            ]
+          }
+        },
+        "queryAware": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "readme.md",
+              "package.json",
+              "tsconfig.json",
+              "test/type-tests.ts",
+              "AGENTS.md"
+            ]
+          },
+          "10": {
+            "hits": [
+              "source/index.ts"
+            ],
+            "precision": 0.1,
+            "recall": 0.5,
+            "selected": [
+              "readme.md",
+              "package.json",
+              "tsconfig.json",
+              "test/type-tests.ts",
+              "AGENTS.md",
+              "CLAUDE.md",
+              ".github/security.md",
+              "source/index.ts",
+              "source/types.ts",
+              "source/utilities.ts"
+            ]
+          }
+        },
+        "readme_first": {
+          "5": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "readme.md",
+              ".editorconfig",
+              ".gitattributes",
+              ".github/security.md",
+              ".github/workflows/main.yml"
+            ]
+          },
+          "10": {
+            "hits": [],
+            "precision": 0,
+            "recall": 0,
+            "selected": [
+              "readme.md",
+              ".editorconfig",
+              ".gitattributes",
+              ".github/security.md",
+              ".github/workflows/main.yml",
+              ".gitignore",
+              ".npmrc",
+              "AGENTS.md",
+              "CLAUDE.md",
+              "header.gif"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
