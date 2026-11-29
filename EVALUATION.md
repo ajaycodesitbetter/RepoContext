@@ -70,8 +70,7 @@ or MCPserver.
 
 An OracleCodex review of the interim overlay identified sanitisation, byte-limit,
 fence sizing, terminal cleanup, failure handling and overfit concerns. Cheap
-fixes and targeted tests were applied; the final patched version was not given
-a second completed independent review at this report time. agy and Perplexity
+fixes and targeted tests were applied; the publication package had one additional source/package review by the Oracle reviewer, not a second Codex run. agy and Perplexity
 were not run. Websearch and official docs are source checks, not AIcode reviews.
 
 233tests passed, typecheck passed, production build passed. Includes synthetic
