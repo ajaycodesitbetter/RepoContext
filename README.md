@@ -173,8 +173,8 @@ Requires Node.js22+andGit. This downloads and runs the repository's terminal
 package using npx, not a package published to the npm registry.
 
 ```sh
-npx --yes github:ajaycodesitbetter/RepoContext#2e3878cd8a06174abd649c453b41820c758e7d13 tui psf/requests
-npx --yes github:ajaycodesitbetter/RepoContext#2e3878cd8a06174abd649c453b41820c758e7d13 cli psf/requests --top 5
+npx --yes github:ajaycodesitbetter/RepoContext#e4575e21a8600a2461aa2c37b5b53301af355650 tui psf/requests
+npx --yes github:ajaycodesitbetter/RepoContext#e4575e21a8600a2461aa2c37b5b53301af355650 cli psf/requests --top 5
 ```
 
 The terminal branch contains prebuilt, dependency-free Node bundles and source.
