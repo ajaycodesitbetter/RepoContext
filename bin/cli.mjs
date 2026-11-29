@@ -370,7 +370,7 @@ function markdown(result) {
   }
   return lines.join("\n");
 }
-var help = 'Usage: npx --yes github:ajaycodesitbetter/RepoContext#terminal-v0.2.1 cli owner/repo [--query "task words"] [--ref COMMIT] [--path SUBDIRECTORY] [--top 10] [--format json|markdown] [--scan] [--content] [--max-bytes 50000]\nRequires Node.js22+. Public repositories only. Optional GITHUB_TOKEN environment variable for rate limits. --scan is a bounded lexical scan, not a relevance guarantee. Content is fetched at the pinned commit.';
+var help = 'Usage: npx --yes github:ajaycodesitbetter/RepoContext#terminal-v0.2.2 cli owner/repo [--query "task words"] [--ref COMMIT] [--path SUBDIRECTORY] [--top 10] [--format json|markdown] [--scan] [--content] [--max-bytes 50000]\nRequires Node.js22+. Public repositories only. Optional GITHUB_TOKEN environment variable for rate limits. --scan is a bounded lexical scan, not a relevance guarantee. Content is fetched at the pinned commit.';
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   void (async () => {
     try {

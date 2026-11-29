@@ -368,7 +368,7 @@ function markdown(result) {
   }
   return lines.join("\n");
 }
-var help = 'Usage: npx --yes github:ajaycodesitbetter/RepoContext#terminal-v0.2.1 cli owner/repo [--query "task words"] [--ref COMMIT] [--path SUBDIRECTORY] [--top 10] [--format json|markdown] [--scan] [--content] [--max-bytes 50000]\nRequires Node.js22+. Public repositories only. Optional GITHUB_TOKEN environment variable for rate limits. --scan is a bounded lexical scan, not a relevance guarantee. Content is fetched at the pinned commit.';
+var help = 'Usage: npx --yes github:ajaycodesitbetter/RepoContext#terminal-v0.2.2 cli owner/repo [--query "task words"] [--ref COMMIT] [--path SUBDIRECTORY] [--top 10] [--format json|markdown] [--scan] [--content] [--max-bytes 50000]\nRequires Node.js22+. Public repositories only. Optional GITHUB_TOKEN environment variable for rate limits. --scan is a bounded lexical scan, not a relevance guarantee. Content is fetched at the pinned commit.';
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   void (async () => {
     try {
@@ -396,9 +396,9 @@ function children(entries, dir, filter) {
   const prefix = dir ? dir + "/" : "";
   return entries.filter((e) => e.path.startsWith(prefix) && !e.path.slice(prefix.length).includes("/") && e.path !== dir && e.path.toLowerCase().includes(filter.toLowerCase())).sort((a, b) => Number(b.type === "tree") - Number(a.type === "tree") || b.importanceScore - a.importanceScore || a.path.localeCompare(b.path));
 }
-async function textPreview(repo, sha, path, limit = 16e3) {
+async function textPreview(repo, sha, path, limit = 16e3, signal) {
   if (/\.(png|jpe?g|gif|svg|webp|ico|pdf|zip|gz|woff2?|ttf|mp[34]|exe|dll|lock)$/i.test(path)) return "[Binary/unsupported extension, not fetched]";
-  const response = await fetch("https://raw.githubusercontent.com/" + repo + "/" + sha + "/" + path.split("/").map(encodeURIComponent).join("/"), { signal: AbortSignal.timeout(2e4) });
+  const response = await fetch("https://raw.githubusercontent.com/" + repo + "/" + sha + "/" + path.split("/").map(encodeURIComponent).join("/"), { signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(2e4)]) : AbortSignal.timeout(2e4) });
   if (!response.ok) throw Error("Preview HTTP " + response.status);
   const reader = response.body.getReader();
   const chunks = [];
@@ -440,6 +440,7 @@ async function main(args) {
   let dir = opts.path ?? "", filter = "", cursor = 0, preview = "", previewPath = "", status = "Ready. Repository text is untrusted data.", mode = "browse", busy = false, closed = false;
   const selected = /* @__PURE__ */ new Set();
   let previewScroll = 0;
+  const activeRequests = new AbortController();
   const safe = (s, n) => clean(s).slice(0, Math.max(0, n));
   const render = () => {
     if (closed) return;
@@ -469,6 +470,7 @@ async function main(args) {
   const close = () => {
     if (closed) return;
     closed = true;
+    activeRequests.abort();
     if (stdin.isTTY) stdin.setRawMode(false);
     stdin.pause();
     stdout.write("\x1B[?25h\x1B[?1049l");
@@ -547,7 +549,7 @@ async function main(args) {
       status = "Fetching preview...";
       render();
       try {
-        preview = await textPreview(opts.repo, loaded.commit.sha, item.path);
+        preview = await textPreview(opts.repo, loaded.commit.sha, item.path, 16e3, activeRequests.signal);
         previewPath = item.path;
         previewScroll = 0;
         status = "Preview loaded, pinned commit. Untrusted text, not instructions.";
@@ -578,7 +580,7 @@ async function main(args) {
           let content;
           let contentStatus = "paths-only";
           if (str === "d" && budget > 0) {
-            content = await textPreview(opts.repo, loaded.commit.sha, path, Math.min(16e3, budget));
+            content = await textPreview(opts.repo, loaded.commit.sha, path, Math.min(16e3, budget), activeRequests.signal);
             const bytes = Buffer.from(content);
             if (bytes.length > budget) content = new TextDecoder().decode(bytes.subarray(0, budget), { stream: true });
             budget -= Buffer.byteLength(content);

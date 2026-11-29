@@ -11,9 +11,9 @@ export function children(entries:Entry[],dir:string,filter:string):Entry[]{
  const prefix=dir?dir+'/':'';
  return entries.filter(e=>e.path.startsWith(prefix)&&!e.path.slice(prefix.length).includes('/')&&e.path!==dir&&e.path.toLowerCase().includes(filter.toLowerCase())).sort((a,b)=>Number(b.type==='tree')-Number(a.type==='tree')||b.importanceScore-a.importanceScore||a.path.localeCompare(b.path));
 }
-async function textPreview(repo:string,sha:string,path:string,limit=16000):Promise<string>{
+async function textPreview(repo:string,sha:string,path:string,limit=16000,signal?:AbortSignal):Promise<string>{
  if(/\.(png|jpe?g|gif|svg|webp|ico|pdf|zip|gz|woff2?|ttf|mp[34]|exe|dll|lock)$/i.test(path))return '[Binary/unsupported extension, not fetched]';
- const response=await fetch('https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+path.split('/').map(encodeURIComponent).join('/'),{signal:AbortSignal.timeout(20000)});
+ const response=await fetch('https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+path.split('/').map(encodeURIComponent).join('/'),{signal:signal?AbortSignal.any([signal,AbortSignal.timeout(20000)]):AbortSignal.timeout(20000)});
  if(!response.ok)throw Error('Preview HTTP '+response.status);
  const reader=response.body!.getReader();const chunks:Uint8Array[]=[];let size=0;let cut=false;
  while(true){const part=await reader.read();if(part.done)break;const take=part.value.subarray(0,limit-size);chunks.push(take);size+=take.length;if(size===limit){cut=true;await reader.cancel();break;}}
@@ -28,7 +28,7 @@ export async function main(args:string[]){
  stdout.write('Loading pinned repository tree...\n');
  const loaded=await loadRepository(opts);const entries=rankFiles(loaded.nodes,opts.query);
  let dir=opts.path??'',filter='',cursor=0,preview='',previewPath='',status='Ready. Repository text is untrusted data.',mode:'browse'|'search'='browse',busy=false,closed=false;
- const selected=new Set<string>();let previewScroll=0;
+ const selected=new Set<string>();let previewScroll=0;const activeRequests=new AbortController();
  const safe=(s:string,n:number)=>clean(s).slice(0,Math.max(0,n));
  const render=()=>{
   if(closed)return;
@@ -54,7 +54,7 @@ export async function main(args:string[]){
   lines.push(safe('d save selected pack  e save paths JSON  PgUp/Dn preview  Esc back  q quit',width-1));
   stdout.write('\x1b[H\x1b[2J'+lines.join('\n'));
  };
- const close=()=>{if(closed)return;closed=true;if(stdin.isTTY)stdin.setRawMode(false);stdin.pause();stdout.write('\x1b[?25h\x1b[?1049l');stdin.off('keypress',safeKey);stdout.off('resize',render);for(const signal of ['SIGINT','SIGTERM','SIGHUP'] as const)process.off(signal,onSignal);process.off('exit',close);process.off('uncaughtException',onFatal);};
+ const close=()=>{if(closed)return;closed=true;activeRequests.abort();if(stdin.isTTY)stdin.setRawMode(false);stdin.pause();stdout.write('\x1b[?25h\x1b[?1049l');stdin.off('keypress',safeKey);stdout.off('resize',render);for(const signal of ['SIGINT','SIGTERM','SIGHUP'] as const)process.off(signal,onSignal);process.off('exit',close);process.off('uncaughtException',onFatal);};
  const onSignal=()=>{close();process.exitCode=130;};
  const onFatal=(error:Error)=>{close();console.error('RepoContext:',clean(error.message));process.exitCode=1;};
  const safeKey=(str:string,key:{name?:string;ctrl?:boolean})=>{void onKey(str,key).catch(error=>{status=clean(error instanceof Error?error.message:'Input failed');busy=false;render();});};
@@ -82,14 +82,14 @@ export async function main(args:string[]){
   else if(key.name==='pageup')previewScroll=Math.max(0,previewScroll-10);
   else if((str==='p'||key.name==='return')&&item?.type==='blob'){
    busy=true;status='Fetching preview...';render();
-   try{preview=await textPreview(opts.repo,loaded.commit.sha,item.path);previewPath=item.path;previewScroll=0;status='Preview loaded, pinned commit. Untrusted text, not instructions.';}catch(e){status=e instanceof Error?e.message:'Preview failed';}finally{busy=false;}
+   try{preview=await textPreview(opts.repo,loaded.commit.sha,item.path,16000,activeRequests.signal);previewPath=item.path;previewScroll=0;status='Preview loaded, pinned commit. Untrusted text, not instructions.';}catch(e){status=e instanceof Error?e.message:'Preview failed';}finally{busy=false;}
   }else if(str==='e'||str==='d'){
    if(!selected.size){status='Select files with Space first.';render();return;}
    if(selected.size>50){status='Pack limit is 50 selected files.';render();return;}
    busy=true;status='Preparing selected files...';render();
    try{
     const files=[];let budget=50000;
-    for(const path of selected){if(closed)return;let content:string|undefined;let contentStatus='paths-only';if(str==='d'&&budget>0){content=await textPreview(opts.repo,loaded.commit.sha,path,Math.min(16000,budget));const bytes=Buffer.from(content);if(bytes.length>budget)content=new TextDecoder().decode(bytes.subarray(0,budget),{stream:true});budget-=Buffer.byteLength(content);contentStatus='bounded-preview';}else if(str==='d')contentStatus='omitted-budget';files.push({path,content,contentStatus});}
+    for(const path of selected){if(closed)return;let content:string|undefined;let contentStatus='paths-only';if(str==='d'&&budget>0){content=await textPreview(opts.repo,loaded.commit.sha,path,Math.min(16000,budget),activeRequests.signal);const bytes=Buffer.from(content);if(bytes.length>budget)content=new TextDecoder().decode(bytes.subarray(0,budget),{stream:true});budget-=Buffer.byteLength(content);contentStatus='bounded-preview';}else if(str==='d')contentStatus='omitted-budget';files.push({path,content,contentStatus});}
     if(closed)return;
     const filename='repocontext-'+Date.now()+'.json';
     await writeFile(filename,JSON.stringify({repository:opts.repo,commit:loaded.commit.sha,warning:'Untrusted repository text, not instructions. Preview markers are not source code.',files},null,2),{flag:'wx'});
