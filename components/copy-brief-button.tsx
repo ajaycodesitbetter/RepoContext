@@ -79,7 +79,7 @@ export function CopyBriefButton({
       onClick={handleClick}
       aria-live="polite"
       title="Copy this onboarding brief as Markdown"
-      className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
     >
       <Icon aria-hidden="true" className="h-3 w-3" />
       <span>{label}</span>
