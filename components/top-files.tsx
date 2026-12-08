@@ -57,7 +57,7 @@ export function TopFiles({
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex items-start gap-3 px-4 py-3 transition-colors hover:bg-muted/40"
+              className="group relative flex flex-wrap items-start gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-muted/40 sm:flex-nowrap"
             >
               {/* Rank number */}
               <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center font-mono text-[10px] font-medium tabular-nums text-muted-foreground">
@@ -96,7 +96,7 @@ export function TopFiles({
               </div>
 
               {/* Score + preview + copy + open arrow */}
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex w-full shrink-0 items-center justify-end gap-2 sm:w-auto">
                 {/* Preview button */}
                 {onPreview && (
                   <button

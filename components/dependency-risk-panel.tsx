@@ -81,12 +81,12 @@ export function DependencyRiskPanel({
   return (
     <div className="space-y-6">
       <div className="rounded-md border border-border bg-card">
-        <div className="border-b border-border bg-muted/40 px-4 py-3 flex items-center justify-between">
+        <div className="border-b border-border bg-muted/40 px-4 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
             <Box className="h-4 w-4" />
             Dependency & Risk
           </h2>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <ExposureBadge exposure={risk?.supplyChainExposure ?? null} />
             <HygieneBadge hygiene={risk?.hygiene ?? null} />
           </div>

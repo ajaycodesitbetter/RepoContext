@@ -33,16 +33,14 @@ export function RateLimitIndicator({
 
   return (
     <div
+      title="GitHub API requests remaining"
       aria-label={`GitHub API rate limit: ${rateLimit.remaining} of ${rateLimit.limit} remaining`}
-      className={`fixed bottom-4 right-4 z-50 flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[10px] backdrop-blur-md ${bgColor}`}
+      className={`pointer-events-none fixed bottom-2 right-2 z-50 flex items-center gap-1 rounded-md border px-2 py-1 opacity-80 font-mono text-[10px] backdrop-blur-md ${bgColor}`}
     >
       <Gauge aria-hidden="true" className={`h-3 w-3 ${color}`} />
-      <span className="text-muted-foreground">GitHub API</span>
-      <span className="text-muted-foreground/40">·</span>
       <span className={color}>
         {rateLimit.remaining}/{rateLimit.limit}
       </span>
-      <span className="text-muted-foreground/60">remaining</span>
     </div>
   );
 }
