@@ -40,7 +40,7 @@ export function OnboardingBriefCard({
       className="overflow-hidden rounded-xl border border-border bg-card/10 backdrop-blur-sm"
     >
       {/* Header */}
-      <div className="flex items-center gap-3 overflow-x-auto border-b border-border bg-muted/40 px-4 py-2.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-muted/40 px-4 py-2.5">
         <div className="flex shrink-0 items-center gap-2">
           <Sparkles
             aria-hidden="true"
@@ -56,7 +56,7 @@ export function OnboardingBriefCard({
             heuristic · no AI
           </span>
         </div>
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
           <CopyBriefButton
             meta={meta}
             projectType={projectType}
